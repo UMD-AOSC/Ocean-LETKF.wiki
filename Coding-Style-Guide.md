@@ -16,3 +16,11 @@ Use the following to label sections:
 ! Informative heading    
 !-----------------------  
 
+Use the following to label subroutines:  
+SUBROUTINE xyz()  
+!===============================  
+! Informative heading for xyz()   
+!===============================  
+
+
+
