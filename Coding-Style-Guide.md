@@ -7,6 +7,6 @@ Use upper case for all fortran instantiation to clearly identify the beginning o
 Try to keep lines at 80 characters.  
 Use the following to label sections:  
 !-----------------------  
-! <Informative heading>  
+! Informative heading    
 !-----------------------  
 
