@@ -1,6 +1,9 @@
 Fork the Ocean-LETKF repository to your own github account.  
 (Look for the button near the top right of this page: https://github.com/UMD-AOSC/Ocean-LETKF)  
 
+Go to your development machine and make sure the git module is loaded:  
+module load git  
+
 Copy to your development machine using (the full address in on the far right halfway down on your new forked repo):  
 git clone https://github.com/USERNAME/REPOSITORY_NAME  
 
