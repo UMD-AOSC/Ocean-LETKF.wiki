@@ -9,7 +9,10 @@ Copy to your development machine using (the full address in on the far right hal
 git clone https://github.com/USERNAME/REPOSITORY_NAME  
 
 Set the original code as 'upstream', so you can keep track of changes:  
-git remote add upstream https://github.com/octocat/Spoon-Knife.git
+git remote add upstream https://github.com/UMD-AOSC/Ocean-LETKF.wiki.git
+
+Check to make sure that was added correctly:  
+git remote -v
 
 Create a new branch for editing:  
 git checkout -b BRANCH_NAME  
