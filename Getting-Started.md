@@ -1,6 +1,7 @@
 Fork the Ocean-LETKF repository to your own github account.  
+(Look for the button near the top right of this page: https://github.com/UMD-AOSC/Ocean-LETKF)  
 
-Copy to your development machine using (e.g.):  
+Copy to your development machine using (the full address in on the far right halfway down on your new forked repo):  
 git clone https://github.com/<USERNAME>/<repository_name>  
 
 Create a new branch for editing:  
@@ -17,5 +18,4 @@ git commit -m "message about the changes you made"
 
 Sync your local changes with the GitHub repository:  
 git push origin <branch_name>  
-
 
