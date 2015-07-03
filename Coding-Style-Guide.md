@@ -22,5 +22,5 @@ SUBROUTINE xyz()
 ! Informative heading for xyz()   
 !===============================  
 
-
-
+Other guidelines:  
+http://research.metoffice.gov.uk/research/nwp/numerical/fortran90/f90_standards.html  
