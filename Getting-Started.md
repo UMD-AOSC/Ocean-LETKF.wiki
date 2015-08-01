@@ -18,7 +18,7 @@ Create a new branch for editing:
 git checkout -b BRANCH_NAME  
 
 Make sure you're switched to the new branch:  
-git branch BRANCH_NAME  
+git checkout BRANCH_NAME  
 
 After editing, add all the new changes to the index:  
 git add .  
