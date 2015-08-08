@@ -1,3 +1,5 @@
+These commands need to be tested:  
+
 https://help.github.com/articles/syncing-a-fork/  
 git checkout master  
 git merge upstream/master  
