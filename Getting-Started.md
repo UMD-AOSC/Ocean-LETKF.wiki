@@ -22,6 +22,8 @@ git checkout BRANCH_NAME
 
 After editing, add all the new changes to the index:  
 git add .  
+-or-  
+git add --all .
 
 Commit the new changes to the record:  
 git commit -m "message about the changes you made"  
