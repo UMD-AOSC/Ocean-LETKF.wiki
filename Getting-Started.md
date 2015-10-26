@@ -6,10 +6,10 @@ Go to your development machine and make sure the git module is loaded:
 module load git  
 
 Copy to your development machine using (the full address in on the far right halfway down on your new forked repo where it says "Clone this wiki locally"):  
-git clone https://github.com/USERNAME/REPOSITORY_NAME  
+git clone https://github.com/UMD-AOSC/Ocean-LETKF    
 
 Set the original code as 'upstream', so you can keep track of changes:  
-git remote add upstream https://github.com/UMD-AOSC/Ocean-LETKF.wiki.git
+git remote add upstream https://github.com/UMD-AOSC/Ocean-LETKF  
 
 Check to make sure that was added correctly:  
 git remote -v
