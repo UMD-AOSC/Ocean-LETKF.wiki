@@ -9,7 +9,7 @@ Copy to your development machine using (the full address in on the far right hal
 git clone https://github.com/USER_NAME/FORKED_REPOSITORY_NAME    
 
 Set the original code as 'upstream', so you can keep track of changes:  
-git remote add upstream https://github.com/UMD-AOSC/Ocean-LETKF  
+git remote add upstream https://github.com/UMD-AOSC/Ocean-LETKF.git   
 
 Check to make sure that was added correctly:  
 git remote -v
