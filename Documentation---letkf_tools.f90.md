@@ -12,7 +12,7 @@ gues2d(nij1,nbv,nv2d)
 (Note: the output 'gues3d' and 'gues2d' is unused in the calling routine)
 
 ## Outputs:  
-anal3d(nij1,nlev,nbv,nv3d) ! analysis ensemble members 
+anal3d(nij1,nlev,nbv,nv3d) ! analysis ensemble members  
 anal2d(nij1,nbv,nv2d)  
 
 ## Notes:  
