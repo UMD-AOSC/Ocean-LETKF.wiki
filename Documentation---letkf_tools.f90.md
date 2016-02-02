@@ -14,7 +14,9 @@ anal3d(nij1,nlev,nbv,nv3d) ! analysis ensemble
 anal2d(nij1,nbv,nv2d)  
 
 ## Notes:  
-"Variable Localization" is a technique designed to 'localize' in the variable space. In other words, the cross-covariance information between variables in the background error covariance function can essentially be zeroed-out. A non-zero weighted value is also permitted (though I am not aware of anyone trying this yet). This is not suggested on a first application of the software. It was needed to prevent spurious correlations between temperature and humidity with CO2 fluxes.  
+* "Variable Localization" is a technique designed to 'localize' in the variable space. In other words, the cross-covariance information between variables in the background error covariance function can essentially be zeroed-out. A non-zero weighted value is also permitted (though I am not aware of anyone trying this yet). This is not suggested on a first application of the software. It was needed to prevent spurious correlations between temperature and humidity with CO2 fluxes.  
+* Multiplicative inflation is available and easy to use. I do not recommend it for the ocean due to (a) the sparsity of the observations, and (b) the inability of the model to respond to unbalanced impulses.  Adaptive inflation is available, but has been disabled manually in the letkf_core. It must be enabled there before being activated. Again, this is not recommended for the ocean DA. Finally, additive inflation is available, though it has never been tested with the ocean.
+* Consider hybrid techniques (e.g. Penny 2014: google "Hybrid Local Ensemble Transform Kalman Filter" on MWR) as an alternative to additive inflation.  
 
 ## Main Processing:  
 * The routine commences by removing the ensemble mean from the ensemble members to work directly with the ensemble member perturbations.  
