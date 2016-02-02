@@ -13,3 +13,12 @@ gues2d(nij1,nbv,nv2d)      !  output: destroyed
 anal3d(nij1,nlev,nbv,nv3d) ! analysis ensemble  
 anal2d(nij1,nbv,nv2d)  
 
+## Notes:  
+"Variable Localization" is a technique designed to 'localize' in the variable space. In other words, the cross-covariance information between variables in the background error covariance function can essentially be zeroed-out. A non-zero weighted value is also permitted (though I am not aware of anyone trying this yet). This is not suggested on a first application of the software. It was needed to prevent spurious correlations between temperature and humidity with CO2 fluxes.  
+
+## Main Processing:  
+*The routine commences by removing the ensemble mean from the ensemble members to work directly with the ensemble member perturbations.  
+*If desired (though I do not recommend it), multiplicative inflation can be applied.  
+*The main assimilation loop cycles through each model level. If the option "DO_NO_VERT_LOC" is true (i.e. "do not do vertical localization"), then analysis weights are only computed for one level, using observations from all levels, and the weights are then projected to all levels.  
+**The interior loop cycles through all grid points for this processing element. If points are on land, they are immediately skipped. (note to self: This could perhaps be done when assigning the grid points to the different PEs to improve the load balancing a bit.)  
+***At each grid point, we loop through each prognostic variable. Usually, unless 'variable localization' is used, the analysis is only performed once and then the same weights are applied to all variables. However, if 'variable localization' is specified, then letkf_core may be called multiple times, one for each uncorrelated variable.  
