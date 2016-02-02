@@ -9,7 +9,7 @@ gues2d(nij1,nbv,nv2d)
 
 (Note: nij1 is an index over grid points that have been divided among processing elements via MPI)  
 (Note: nlev is the number of vertical levels, nbv is the number of ensemble members, nv3d is the number of 3d variables)  
-(Note: the output 'gues3d' and 'gues2d' is unused in the calling routine)
+(Note: the output 'gues3d' and 'gues2d' is defined and 'INOUT' but the output is unused in the calling routine)
 
 ## Outputs:  
 anal3d(nij1,nlev,nbv,nv3d) ! analysis ensemble members  
