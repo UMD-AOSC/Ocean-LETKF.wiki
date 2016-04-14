@@ -5,7 +5,7 @@ Fork the Ocean-LETKF repository to your own github account.
 Go to your development machine and make sure the git module is loaded:  
 module load git  
 
-Copy to your development machine using (the full address in on the far right halfway down on your new forked repo where it says "Clone this wiki locally"):  
+Copy to your development machine using (the full address is on the far right, halfway down on your new forked repo where it says "Clone this wiki locally"):  
 git clone https://github.com/USER_NAME/FORKED_REPOSITORY_NAME    
 
 Set the original code as 'upstream', so you can keep track of changes:  
