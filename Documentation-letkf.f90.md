@@ -7,6 +7,6 @@ The process is as follows:
 3) Allocate memory for main data storage arrays  
 4) Read forecast ensemble  
 5) Write ensemble mean and spread (for plotting)  
-6) Call main assimilation routine (das_letkf)  
+6) Call main assimilation routine (das_letkf, in letkf_tools.f90)  
 7) Write analysis ensemble (initial conditions for next forecast)  
 8) Write analysis mean and spread (for plotting)  
