@@ -22,9 +22,9 @@ It has been found to be most effective to store each analysis cycle in its own d
 2007010200/  
 
 Which then contains:  
-letkf  letkf_prep  model  model_prep  
+letkf/  letkf_prep/  model/  model_prep/  
 
 Inside model_prep, model, and letkf_prep are directories for each member, e.g.  
-01 02 03 ... 56  
+01/  02/  03/  ... 56/  
 
 Inside letkf/ is the set of all working files to run the letkf.x executable.  
