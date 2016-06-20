@@ -18,4 +18,13 @@ letkf_prep (1 job per member): Run the mppnccombine utility to put model subpane
 
 letkf (1 job): Run the letkf.f90 main program.  
 
+It has been found to be most effective to store each analysis cycle in its own directory with the cycle's date, e.g.  
+2007010200/  
 
+Which then contains:  
+letkf  letkf_prep  model  model_prep  
+
+Inside model_prep, model, and letkf_prep are directories for each member, e.g.  
+01 02 03 ... 56  
+
+Inside letkf/ is the set of all working files to run the letkf.x executable.  
