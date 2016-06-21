@@ -31,5 +31,8 @@ git commit -m "message about the changes you made"
 Sync your local changes with the GitHub repository:  
 git push origin BRANCH_NAME 
 
+Here's a nice git tutorial to get started with git if you haven't used it before:  
+https://www.atlassian.com/git/tutorials/what-is-version-control/  
+
 Also see:  
 http://rogerdudler.github.io/git-guide/files/git_cheat_sheet.pdf  
