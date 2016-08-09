@@ -1,5 +1,7 @@
 # letkf_tools.f90
 
+This is the main processing subroutine of the letkf package. It calls the core letkf algorithm for each gridpoint.  
+
 ## Subroutines:  
 das_letkf
 
