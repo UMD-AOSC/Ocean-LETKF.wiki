@@ -1,5 +1,1 @@
-For Luyu:  
-The drifters routings are in:  
-Ocean-LETKF/mom4/letkf_drifters  
-
-The main code from Ocean-LETKF/mom4/letkf/ is copied to that directory and it compiles with the drifter routines.  
+The drifters package for Lagrangian data assimilation is being developed by Luyu Sun (U. Maryland) for her PhD dissertation and will be incorporated here upon publication.
