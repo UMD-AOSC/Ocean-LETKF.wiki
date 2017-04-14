@@ -6,7 +6,7 @@ These files perform basic interfaces with the numerical model:
 **common_\<modelname\>.f90** :: contains all of the I/O for interfacing with the model restart and history/diagnostic files  
 **common_obs_\<modelname\>.f90** :: contains all of the model-specific logic used to apply the observation operator, as well as observation I/O  
 **model_params.f90** :: contains the parameters like model prognostic variables, restart file naming convention, etc. You will have to update this to fit your default experiment scenario.    
-model_vars.f90 :: contains variables for defining model grid and other static parameters.  This may need to be updated if you are not using an ocean-like model  
+**model_vars.f90** :: contains variables for defining model grid and other static parameters.  This may need to be updated if you are not using an ocean-like model  
 **input_nml_\<modelname\>.f90** :: this should not need to be updated, but is available in case new input parameters are needed  
 **common_mpi_\<modelname\>.f90** :: this contains the logic for parallelizing the execution of letkf with this model. This does not need to be changed, but may be updated if you would like to modify the parallelization strategy or if you want to eliminate some variables that are not needed in your model (this will most likely only be in the "set_common_mpi_oceanmodel" routine). 
  
@@ -21,8 +21,6 @@ write_diag  :: write a file in the format of the diagnostic file, usually not ne
 read_restart  :: read the model restart file that will be updated to initialize the model forecast, used by letkf.f90  
 write_restart  :: write the model restart file that has been updated to initialize the model forecast, used by letkf.f90  
   
-
-
 ## common_obs_\<modelname\>.f90  
 This will need to be edited if you need a more sophisticated operation in the "H" operator other than a simple interpolation, or if you have operations that are specific to a particular variable.  
   
