@@ -13,12 +13,15 @@ gdas_diagfile_io.f90 :: this is a work in progress, no need to use this file
 
 # Editing files  
 ## common_\<modelname\>.f90  
-This file contains the model I/O. It is separated into 4 key routines:  
+This file contains the model I/O. It is separated into 5 key routines:  
+set_common_oceanmodel :: set up the required model grid information. This can be achieved most generically by inputting a netcdf or other descriptive file that you can map to the lon2d/lat2d/lev grid definitions. The "kmt" variable indicated the integer depth of the domain (e.g. ocean water) in the model grid. If you don't need this, then you can set all values to the maximum depth (nlev).  
 read_diag  :: read the diagnostic output from the model, used by the observation operator (obs/obsop_XXX.f90)  
 write_diag  :: write a file in the format of the diagnostic file, usually not needed  
 read_restart  :: read the model restart file that will be updated to initialize the model forecast, used by letkf.f90  
 write_restart  :: write the model restart file that has been updated to initialize the model forecast, used by letkf.f90  
   
+
+
 ## common_obs_\<modelname\>.f90  
 This will need to be edited if you need a more sophisticated operation in the "H" operator other than a simple interpolation, or if you have operations that are specific to a particular variable.  
   
