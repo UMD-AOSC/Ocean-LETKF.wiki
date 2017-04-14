@@ -1,5 +1,7 @@
+# Setting up a new model in the LETKF system  
 All of the code specific to the model is stored in the directory "src/model_specific". To implement a new model, create a new directory in src/model_specific using the name of the model you want to add. Copy a set of files to use as a template, e.g. from the mom6 directory.  
 
+# Files  
 These files perform basic interfaces with the numerical model:  
 common_\<modelname\>.f90 :: contains all of the I/O for interfacing with the model restart and history/diagnostic files  
 common_obs_\<modelname\>.f90 :: contains all of the model-specific logic used to apply the observation operator, as well as observation I/O  
@@ -9,6 +11,23 @@ input_nml_\<modelname\>.f90 :: this should not need to be updated, but is availa
 common_mpi_\<modelname\>.f90 :: this contains the logic for parallelizing the execution of letkf with this model. This does not need to be changed, but may be updated if you would like to modify the parallelization strategy or if you want to eliminate some variables that are not needed in your model (this will most likely only be in the "set_common_mpi_oceanmodel" routine).  
 gdas_diagfile_io.f90 :: this is a work in progress, no need to use this file  
 
+# Editing files  
+## common_\<modelname\>.f90  
+This file contains the model I/O. It is separated into 4 key routines:  
+read_diag  :: read the diagnostic output from the model, used by the observation operator (obs/obsop_XXX.f90)  
+write_diag  :: write a file in the format of the diagnostic file, usually not needed  
+read_restart  :: read the model restart file that will be updated to initialize the model forecast, used by letkf.f90  
+write_restart  :: write the model restart file that has been updated to initialize the model forecast, used by letkf.f90  
+  
+## common_obs_\<modelname\>.f90  
+This will need to be edited if you need a more sophisticated operation in the "H" operator other than a simple interpolation, or if you have operations that are specific to a particular variable.  
+  
+Otherwise, this will probably not need to be edited unless you want to change the default binary format of the intermediate observation data (that transfers data between the obs operator and letkf).  
+  
+## model_params.f90  
+This file will need the most adjustments, to match your model grid, and all of the specific variable names, and formats you want to use for your data assimilation experiment.  
+  
+## Other
 Other model-specific files can be added as needed as long as they are encapsulated to interface only via the files in this directory.  
 
  
