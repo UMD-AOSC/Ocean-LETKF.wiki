@@ -55,4 +55,8 @@ This file will need the most adjustments, to match your model grid, and all of t
 ## Other
 Other model-specific files can be added as needed as long as they are encapsulated to interface only via the files in this directory.  
 
+## Build
+In the build/ directory, create make_letkf.\<modelname\>.sh and make_obsop.\<modelname\>.sh and if necessary, update the lnkcommon.sh and lnkcommon_obsop.sh to ensure you copy the needed files for compilation.  
+
+
  
