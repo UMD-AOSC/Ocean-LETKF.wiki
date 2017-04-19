@@ -28,7 +28,23 @@ The advantage to having a separate call to read_diag for the obs operator is tha
 ## common_obs_\<modelname\>.f90  
 This will need to be edited if you need a more sophisticated operation in the "H" operator other than a simple interpolation, or if you have operations that are specific to a particular variable.  
   
-Otherwise, this will probably not need to be edited unless you want to change the default binary format of the intermediate observation data (that transfers data between the obs operator and letkf).  
+Otherwise, this will probably not need to be edited unless you want to change the default binary format of the intermediate observation data (that transfers data between the obs operator and letkf). 
+
+SUBROUTINE set_common_oceanmodel  
+
+Sets up the grid structure for your model.  
+Can read in from a file here.  
+
+Provide lon2d, lat2d, lev  
+Prvide "kmt" which is depth of grid cells to be assimilated (0 for no assimilation)  
+No longer needed: dx, dy  
+
+2 types of input files supported:  
+'diagnostic' and 'restart'  
+read_diag (input data from diagnostic/history files for computing OMFs)  
+read_restart (input data that contains variables to be updated by DA)  
+write_restart (output data that has variables that have been updated by DA)  
+ 
   
 ## model_params.f90  
 This file will need the most adjustments, to match your model grid, and all of the specific variable names, and formats you want to use for your data assimilation experiment.  
