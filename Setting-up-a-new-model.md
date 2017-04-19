@@ -25,10 +25,6 @@ If you plan to just use restart files for everything (obs operator and da), then
 
 The advantage to having a separate call to read_diag for the obs operator is that you only have to output the observed model data at a greater frequency. The full restarts typically only have to be output once per model at the time of the analysis. For example, in the ocean one may only have to output hourly temperature, salinity and SSH fields at single precision from the model to assimilate T, S, SST, and SSH observations. These can then be matched closely to the observations at the time of measurement for application of the 4D-LETKF.  
   
-## common_obs_\<modelname\>.f90  
-This will need to be edited if you need a more sophisticated operation in the "H" operator other than a simple interpolation, or if you have operations that are specific to a particular variable.  
-  
-Otherwise, this will probably not need to be edited unless you want to change the default binary format of the intermediate observation data (that transfers data between the obs operator and letkf). 
 
 SUBROUTINE set_common_oceanmodel  
 
@@ -44,6 +40,13 @@ No longer needed: dx, dy
 read_diag (input data from diagnostic/history files for computing OMFs)  
 read_restart (input data that contains variables to be updated by DA)  
 write_restart (output data that has variables that have been updated by DA)  
+
+
+
+## common_obs_\<modelname\>.f90  
+This will need to be edited if you need a more sophisticated operation in the "H" operator other than a simple interpolation, or if you have operations that are specific to a particular variable.  
+  
+Otherwise, this will probably not need to be edited unless you want to change the default binary format of the intermediate observation data (that transfers data between the obs operator and letkf). 
  
   
 ## model_params.f90  
