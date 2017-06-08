@@ -37,7 +37,7 @@ https://www.atlassian.com/git/tutorials/what-is-version-control/
 Also see:  
 http://rogerdudler.github.io/git-guide/files/git_cheat_sheet.pdf  
 
-To keep your local branch in sync with the master:  
+To keep your local branch (let's call it "myDev") in sync with the master:  
 git checkout master  
 git pull  
 git checkout myDev  
