@@ -43,8 +43,6 @@ git pull
 git checkout myDev  
 git merge master  
 
-to keep myDev branch in sync with master  
-
 Then when you're ready to put myDev changes into master, first merge in master like above, then ...  
 git checkout master  
 git merge myDev  
