@@ -36,3 +36,18 @@ https://www.atlassian.com/git/tutorials/what-is-version-control/
 
 Also see:  
 http://rogerdudler.github.io/git-guide/files/git_cheat_sheet.pdf  
+
+To keep your local branch in sync with the master:  
+git checkout master  
+git pull  
+git checkout myDev  
+git merge master  
+
+to keep myDev branch in sync with master  
+
+Then when you're ready to put myDev changes into master, first merge in master like above, then ...  
+git checkout master  
+git merge myDev  
+git push origin master  
+
+The assumption here is that myDev is a branch with work that isn't ready to go into the master branch yet. So only merge into master when myDev is thoroughly tested.  
