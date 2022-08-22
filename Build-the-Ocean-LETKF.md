@@ -1,2 +1,44 @@
-## Build the Ocean-LETKF
+## Lib dependence of Ocean-LETKF
+Ocean-LETKF requires 3 packages of libs:
+1. one fortran compiler (e.g., ifort or gfortran)
+2. one MPI implementation with fortran support (e.g., openMPI or MPICH)
+3. NetCDF lib with Fortran support
+4. (optional) BUFRLIBS and one C compiler (e.g., gcc or icc) if building Ocean-letkf for the model `hycom`.
+ 
+If the local lib of BUFRLIBS is not available, ocean-LETKF will download BUFRLIBS and will it under `support/bufr_<version>`. Check [config/LOCAL_GFORTRAN.bufr.sh](https://github.com/UMD-AOSC/Ocean-LETKF/blob/main/config/LOCAL_GFORTRAN.bufr.sh) for more info.
 
+## Models supported by Ocean-LETKF
+Ocean-LETKF currently supports the following 9 models:
+- MOM6
+- MOM4
+- HYCOM
+- HYCOM_NRL
+- ROMS
+- HYCOM
+- NEMO
+- SIS
+- CICE5
+
+## Build the Ocean-LETKF with build/make_*.sh tool
+1. Create machine configuration files under `config/<machine>.*.sh` (e.g., <machine>=LOCAL_GFORTRAN)
+2. Modify `MACHINE=<machine>` in the file `config/machine.sh`
+3. build obsop and letkf under `build/make_obsop.<model>.sh` (e.g., <model>=mom6)
+```
+bash make_obsop.<model>.sh
+bash make_letkf.<model>.sh
+```
+
+## Build the Ocean-LETKF through CMAKE
+The main usage of CMAKE is to build the MOM6-LETKF as an application of the model GEOS-ESM. Unless you are using GEOS-ESM, you should not build the ocean-letkf through `cmake` with the option `SOLO_BUILD=OFF`. 
+
+Most users will probably build MOM6-LETKF with local NetCDF & MPI libs by turning on the option `SOLO_BUILD=ON` when running `cmake`
+```
+cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=MOM6
+```
+
+**Note though `libsrc/CMakelists.txt ` lists several model names, they are not fully supported by `cmake` yet**
+
+## CI automatic build tests 
+Each push or pull request will trigger the build tests at Github Actions (https://github.com/UMD-AOSC/Ocean-LETKF/actions), to ensure the commit does not break the building process. There are
+- 9 tests for building all models supported by Ocean-LETKF through `build/make_*.sh` tools.
+- 1 test for building MOM6-LETKF with `cmake`. 
