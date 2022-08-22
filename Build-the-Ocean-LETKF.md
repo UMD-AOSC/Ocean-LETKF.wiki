@@ -8,21 +8,20 @@ Ocean-LETKF requires 3 packages of libs:
 If the local lib of BUFRLIBS is not available, ocean-LETKF will download BUFRLIBS and will it under `support/bufr_<version>`. Check [config/LOCAL_GFORTRAN.bufr.sh](https://github.com/UMD-AOSC/Ocean-LETKF/blob/main/config/LOCAL_GFORTRAN.bufr.sh) for more info.
 
 ## Models supported by Ocean-LETKF
-Ocean-LETKF currently supports the following 9 models:
+Ocean-LETKF currently supports the following 8 models:
 - MOM6
 - MOM4
 - HYCOM
 - HYCOM_NRL
 - ROMS
-- HYCOM
 - NEMO
 - SIS
 - CICE5
 
 ## Build the Ocean-LETKF with build/make_*.sh tool
-1. Create machine configuration files under `config/<machine>.*.sh` (e.g., <machine>=LOCAL_GFORTRAN)
+1. Create machine configuration files under `config/<machine>.*.sh` (e.g., \<machine\>=LOCAL_GFORTRAN)
 2. Modify `MACHINE=<machine>` in the file `config/machine.sh`
-3. build obsop and letkf under `build/make_obsop.<model>.sh` (e.g., <model>=mom6)
+3. build obsop and letkf under `build/make_obsop.<model>.sh` (e.g., \<model\>=mom6)
 ```
 bash make_obsop.<model>.sh
 bash make_letkf.<model>.sh
