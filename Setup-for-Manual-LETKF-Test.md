@@ -10,7 +10,8 @@ We've run model.ksh for all members
 
 cd EXPERIMENT_WORK_DIRECTORY/  
 
-# 1) Observation files  
+# 1) Observation files 
+``` 
 mkdir work_obs  
 mkdir work_obs/01  
 mkdir work_obs/02  
@@ -21,14 +22,15 @@ cd work_obs/01
 ln -f <forecast files for member 01> .  
 ln -f <observation data for this day> .  
 ./obsop_XXX.x -gues <forecast filename HEADER, not full filename> -obs <obs file name>  
-
-e.g., run observation operator for temperature obs:  
+```
+e.g., run observation operator for temperature obs: 
+``` 
     ${exec_command}$OBSOPexe_T -obsin obsin_t.nc -obsout obsout_t.dat -gues gs${ISLOT2}$MEM3  
-
+```
 This should have generated the obs04001.dat file  
-  
+```  
 mv obsout_t.dat EXPERIMENT_WORK_DIRECTORY/obs04001.dat  
-
+```
 same for members 02...20  
 will get obs04002.dat ... obs04020.dat  
 
