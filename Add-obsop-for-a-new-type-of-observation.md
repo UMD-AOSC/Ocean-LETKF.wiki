@@ -31,18 +31,23 @@ set_common_oceanmodel() ! model_specific/mom6/common_mom6.f90:
   
 |
 |
+v
 process_command_line
 |
 |
+v
 read_avhrr_pathfinder_nc
 |
 |
+v
 center_obs_coords
 |
 |
+v
 read_diag
 |
 |
+v
 write_obs2
 ```
 ### Required files
