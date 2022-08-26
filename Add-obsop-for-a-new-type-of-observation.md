@@ -53,7 +53,13 @@ write_obs2
 ### Required files
 
 #### input model files
+scratch/INPUT/ocean_topog_Edited.nc: gridfile3, "wet", "depth"
 
+scratch/INPUT/ocean_hgrid.nc: gridfile3, "x", "y"
+
+
+scratch/ocean_geometry: "lonh", gridfile, "lath"
+scratch/INPUT/Layer_coord50.nc: gridfile, "Layer"
 #### input obs files
 
 
