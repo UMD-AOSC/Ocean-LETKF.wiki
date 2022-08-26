@@ -1,9 +1,34 @@
 ### Working flow
 ```
-set_common_oceanmodel() !model_specific/mom6/common_mom6.f90: 
-- gridfile
-  - grid_x_T ! lon
-  - grid_
+[MISSING] CALL read_input_namelist()  ! model_specific/mom6/input_nml_mom6.f90, used to assign different model configurations. see obs/obsop_adt.f90
+set_common_oceanmodel() ! model_specific/mom6/common_mom6.f90: 
+  -> initialize_params_model (params_model.f90) ! initialize nij0, nlon2d, nlat2d, 
+
+     -> read various vars
+
+      - gridfile: "MOM.res.nc"
+                 dim: nlon <- grid_nlon_name <- "grid_x_T", 
+                 dim: nlat <- grid_nlat_name <- "grid_y_T"
+                 dim: nlev <- grid_nlev_name <- "zt"
+                 
+                 -> initialize_vars_model() (model_specific/mom6/common_mom6.f90)
+                    ! allocate(lon, lat, lev...)
+
+                 var: lon(nlon)  <- grid_lon_name  <- "lonh"
+                 var: lat(nlat)  <- grid_lat_name  <- "lath"
+                 var: lev(nlev)  <- grid_lev_name  <- "Layer"
+                 var: height(nlon,nlat,nlev) <- grid_h_name <- "h"
+
+      - gridfile3: "ocean_hgrid.nc"
+                 var: lon2d(nlon,nlat) <- work2d(1:nlon2d:2,1:nlat2d:2) <- grid_lon2d_name <- "x"
+                 var: lat2d(nlon,nlat) <- work2d(1:nlon2d:2,1:nlat2d:2) <- grid_lat2d_name <- "y"
+     
+      - gridfile2: "ocean_topog.nc"
+                 var: depth(nlon,nlat) <- grid_depth_name <- "depth"
+                 var: wet(nlon,nlat)   <- grid_wet_name <- "wet"
+
+    -> set_vars_model (vars_model/set_vars_model)
+  
 |
 |
 process_command_line
