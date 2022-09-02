@@ -39,8 +39,8 @@ cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODE
 If you built the netcdf library under an unusual location or you have multiple netcdf libraries on your current system, you can assign `CMAKE_INCLUDE_PATH` or `CMAKE_LIBRARY_PATH`,
 ```
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 \
--DCMAKE_INCLUDE_PATH=<your_netcdf_include>  \
--DCMAKE_LIBRARY_PATH=<your_netcdf_lib>
+         -DCMAKE_INCLUDE_PATH=<your_netcdf_include>  \
+         -DCMAKE_LIBRARY_PATH=<your_netcdf_lib>
 ```
 
 
