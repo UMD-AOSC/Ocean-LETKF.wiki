@@ -40,7 +40,7 @@ read_avhrr_pathfinder_nc
 |
 |
 v
-center_obs_coords
+center_obs_coords   ! convert lon range from obs (-180->180) to lon range defined by the model
 |
 |
 v
