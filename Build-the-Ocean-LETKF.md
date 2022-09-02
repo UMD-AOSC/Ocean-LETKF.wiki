@@ -32,7 +32,7 @@ The main usage of CMAKE is to build the MOM6-LETKF as an application of the mode
 
 Most users will probably build MOM6-LETKF with local NetCDF & MPI libs by turning on the option `SOLO_BUILD=ON` when running `cmake`
 ```
-cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=MOM6
+cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6
 ```
 
 **Note though `libsrc/CMakelists.txt ` lists several model names, they are not fully supported by `cmake` yet**
