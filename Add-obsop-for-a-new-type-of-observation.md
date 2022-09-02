@@ -66,3 +66,7 @@ scratch/INPUT/Layer_coord50.nc: gridfile, "Layer"
 #### find internal vars from MOM6
 [src](https://github.com/mom-ocean/MOM6/tree/08c73e44b65ce2a1a2e8f4437ba03921af31e5f2/src)/[diagnostics](https://github.com/mom-ocean/MOM6/tree/08c73e44b65ce2a1a2e8f4437ba03921af31e5f2/src/diagnostics)/MOM_diagnostics.F90
 
+
+### Units conversion:
+read_*: lon: -180 -> 180, temp: K
+
