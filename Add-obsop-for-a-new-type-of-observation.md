@@ -68,5 +68,5 @@ scratch/INPUT/Layer_coord50.nc: gridfile, "Layer"
 
 
 ### Units conversion:
-read_*: lon: -180 -> 180, temp: K
-
+read_*.f90: lon: -180 -> 180, temp: K
+common_mom6.f90/read_diag: temp: degC
