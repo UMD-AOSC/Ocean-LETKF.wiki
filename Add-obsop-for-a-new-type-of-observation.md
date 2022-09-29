@@ -70,3 +70,11 @@ scratch/INPUT/Layer_coord50.nc: gridfile, "Layer"
 ### Units conversion:
 read_*.f90: lon: -180 -> 180, temp: K
 common_mom6.f90/read_diag: temp: degC
+
+### Record of obs
+| name         | lon         | lat       | acutal lat      | var | unit         |
+| ------------ | ----------- | --------- | --------------- | --- | ------------ |
+| JPL SMAP L2B | -180 -> 180 | -90 -> 90 | [-72.68, 58.19] | SSS | per thousand |
+| JPL SMAP L3  | -180 -> 180 | -90 -> 90 | NA              | SSS | per thousand |
+|              |             |           |                 |     |              |
+
