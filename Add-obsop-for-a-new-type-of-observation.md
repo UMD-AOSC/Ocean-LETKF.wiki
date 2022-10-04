@@ -48,7 +48,7 @@ read_diag
 |
 |
 v
-write_obs2
+write_obs2 ! common_obs_mom6.f90: output wk(9)
 ```
 ### Required files
 
