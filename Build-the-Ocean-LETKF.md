@@ -4,6 +4,7 @@ Ocean-LETKF requires 3 packages of libs:
 2. one MPI implementation with fortran support (e.g., openMPI or MPICH)
 3. NetCDF lib with Fortran support
 4. (optional) BUFRLIBS and one C compiler (e.g., gcc or icc) if building Ocean-letkf for the model `hycom`.
+5. (optional) HDF5 lib with Fortran support, which are used to read SMAP L2 data stored in HDF5 files.
  
 If the local lib of BUFRLIBS is not available, ocean-LETKF will download BUFRLIBS and will it under `support/bufr_<version>`. Check [config/LOCAL_GFORTRAN.bufr.sh](https://github.com/UMD-AOSC/Ocean-LETKF/blob/main/config/LOCAL_GFORTRAN.bufr.sh) for more info.
 
