@@ -1,4 +1,4 @@
-### Working flow
+### Flow chart of a new type of `obsop`
 ```
 [MISSING] CALL read_input_namelist()  ! model_specific/mom6/input_nml_mom6.f90, used to assign different model configurations. see obs/obsop_adt.f90
 set_common_oceanmodel() ! model_specific/mom6/common_mom6.f90: 
