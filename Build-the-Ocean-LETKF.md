@@ -38,7 +38,7 @@ Most users will probably build MOM6-LETKF with local NetCDF & MPI libs by turnin
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6
 ```
 
-#### Add the path of your own built netcdf/hdf5 libraries
+#### Add paths of your own built netcdf/hdf5 libraries
 If you built the netcdf library under an unusual location or you have multiple netcdf libraries on your current system, you can assign `CMAKE_INCLUDE_PATH` or `CMAKE_LIBRARY_PATH`,
 ```
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 \
@@ -48,8 +48,8 @@ cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODE
 For example, if I want to use `EMSA_baselibs`, then the command is like:
 ```
 cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
-    -DCMAKE_INCLUDE_PATH="/Users/cda/Documents/work/model/arm-apple-darwin21.6.0/gfortran/Darwin/include/netcdf;/Users/cda/Documents/work/model/arm-apple-darwin21.6.0/gfortran/Darwin/include/hdf5" \
-    -DCMAKE_LIBRARY_PATH=/Users/cda/Documents/work/model/arm-apple-darwin21.6.0/gfortran/Darwin/lib
+    -DCMAKE_INCLUDE_PATH="$BASEDIR/Darwin/include/netcdf;$BASEDIR/Darwin/include/hdf5" \
+    -DCMAKE_LIBRARY_PATH="$BASEDIR/Darwin/lib"
 ```
 
 ### Build MOM6-LETKF as a GEOS application (`SOLO_BUILD=OFF`)
