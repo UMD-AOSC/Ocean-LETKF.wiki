@@ -1,5 +1,5 @@
 ## Lib dependence of Ocean-LETKF
-Ocean-LETKF requires 3 packages of libs:
+Ocean-LETKF requires 5 packages of libs:
 1. one fortran compiler (e.g., ifort or gfortran)
 2. one MPI implementation with fortran support (e.g., openMPI or MPICH)
 3. NetCDF lib with Fortran support
