@@ -29,8 +29,10 @@ bash make_obsop.<model>.sh
 bash make_letkf.<model>.sh
 ```
 
-## Build the Ocean-LETKF through CMAKE
+## Build the Ocean-LETKF through CMake
 The main usage of CMAKE is to build the MOM6-LETKF as an application of the model GEOS-ESM. Unless you are using GEOS-ESM, you should not build the ocean-letkf through `cmake` with the option `SOLO_BUILD=OFF`. 
+
+**Note though `libsrc/CMakelists.txt ` lists several model names, only `mom6` has been supported yet**
 
 
 ### Build MOM6-LETKF as a stand-alone application (`SOLO_BUILD=ON`)
@@ -61,7 +63,6 @@ to be tested.
 
 
 
-**Note though `libsrc/CMakelists.txt ` lists several model names, they are not fully supported by `cmake` yet**
 
 ## CI automatic build tests 
 Each push or pull request will trigger the build tests at Github Actions (https://github.com/UMD-AOSC/Ocean-LETKF/actions), to ensure the commit does not break the building process. There are
