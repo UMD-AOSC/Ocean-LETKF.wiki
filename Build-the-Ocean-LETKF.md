@@ -6,7 +6,7 @@ Ocean-LETKF requires 5 packages of libs:
 4. HDF5 lib with Fortran support, which are used to read SMAP L2 data stored in HDF5 files.
 5. (optional) BUFRLIBS and one C compiler (e.g., gcc or icc) if building Ocean-letkf for the model `hycom`.
  
-If the local lib of BUFRLIBS is not available, ocean-LETKF will download BUFRLIBS and will it under `support/bufr_<version>`. Check [config/LOCAL_GFORTRAN.bufr.sh](https://github.com/UMD-AOSC/Ocean-LETKF/blob/main/config/LOCAL_GFORTRAN.bufr.sh) for more info.
+If the local lib of BUFRLIBS is not available, ocean-LETKF will download BUFRLIBS and install it under `support/bufr_<version>`. Check [config/LOCAL_GFORTRAN.bufr.sh](https://github.com/UMD-AOSC/Ocean-LETKF/blob/main/config/LOCAL_GFORTRAN.bufr.sh) for more info.
 
 ## Models supported by Ocean-LETKF
 Ocean-LETKF currently supports the following 8 models:
