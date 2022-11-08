@@ -24,6 +24,7 @@ Ocean-LETKF currently supports the following 8 models:
 2. Modify `MACHINE=<machine>` in the file `config/machine.sh`
 3. build obsop and letkf under `build/make_obsop.<model>.sh` (e.g., \<model\>=mom6)
 ```
+cd build
 bash make_obsop.<model>.sh
 bash make_letkf.<model>.sh
 ```
@@ -35,18 +36,21 @@ The main usage of CMAKE is to build the MOM6-LETKF as an application of the mode
 ### Build MOM6-LETKF as a stand-alone application (`SOLO_BUILD=ON`)
 Most users will probably build MOM6-LETKF with local NetCDF & MPI libs by turning on the option `SOLO_BUILD=ON` when running `cmake`
 ```
+mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6
 ```
 
 #### Add paths of your own built netcdf/hdf5 libraries
 If you built the netcdf library under an unusual location or you have multiple netcdf libraries on your current system, you can assign `CMAKE_INCLUDE_PATH` or `CMAKE_LIBRARY_PATH`,
 ```
+mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 \
          -DCMAKE_INCLUDE_PATH="<your_netcdf_include>;<your_hdf5_include>"  \
          -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_lib>"
 ```
 For example, if I want to use `EMSA_baselibs`, then the command is like:
 ```
+mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
     -DCMAKE_INCLUDE_PATH="$BASEDIR/Darwin/include/netcdf;$BASEDIR/Darwin/include/hdf5" \
     -DCMAKE_LIBRARY_PATH="$BASEDIR/Darwin/lib"
