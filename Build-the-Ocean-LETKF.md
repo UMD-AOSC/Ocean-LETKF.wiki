@@ -43,7 +43,7 @@ If you built the netcdf library under an unusual location or you have multiple n
 ```
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 \
          -DCMAKE_INCLUDE_PATH="<your_netcdf_include>;<your_hdf5_include>"  \
-         -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_include>"
+         -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_lib>"
 ```
 For example, if I want to use `EMSA_baselibs`, then the command is like:
 ```
