@@ -40,9 +40,17 @@ cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODE
 If you built the netcdf library under an unusual location or you have multiple netcdf libraries on your current system, you can assign `CMAKE_INCLUDE_PATH` or `CMAKE_LIBRARY_PATH`,
 ```
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 \
-         -DCMAKE_INCLUDE_PATH=<your_netcdf_include>  \
-         -DCMAKE_LIBRARY_PATH=<your_netcdf_lib>
+         -DCMAKE_INCLUDE_PATH="<your_netcdf_include>;<your_hdf5_include>"  \
+         -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_include>"
 ```
+For example, if I want to use `EMSA_baselibs`, then the command is like:
+```
+cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
+    -DCMAKE_INCLUDE_PATH="/Users/cda/Documents/work/model/arm-apple-darwin21.6.0/gfortran/Darwin/include/netcdf;/Users/cda/Documents/work/model/arm-apple-darwin21.6.0/gfortran/Darwin/include/hdf5" \
+    -DCMAKE_LIBRARY_PATH=/Users/cda/Documents/work/model/arm-apple-darwin21.6.0/gfortran/Darwin/lib
+```
+
+
 
 
 **Note though `libsrc/CMakelists.txt ` lists several model names, they are not fully supported by `cmake` yet**
