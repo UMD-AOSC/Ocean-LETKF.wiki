@@ -54,12 +54,12 @@ cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODE
 On building OCEAN-LETKF with `EMSA_baselibs` on Discover, the command will be like:
 ```
 mkdir cbuild && cd cbuild
-cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
+cmake .. -DCMAKE_Fortran_COMPILER=mpiifort -DSOLO_BUILD=on -DMODEL=mom6 \
     -DCMAKE_INCLUDE_PATH="$BASEDIR/Linux/include/netcdf;$BASEDIR/Linux/include/hdf5" \
     -DCMAKE_LIBRARY_PATH="$BASEDIR/Linux/lib"
 ```
 
-On Mac, the command will be like:
+On Mac with `gfortran`, the command will be like:
 ```
 mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
