@@ -30,7 +30,7 @@ bash make_letkf.<model>.sh
 ```
 
 ## Build the Ocean-LETKF through CMake
-The main usage of CMAKE is to build the MOM6-LETKF as an application of the model GEOS-ESM. Unless you are using GEOS-ESM, you should not build the ocean-letkf through `cmake` with the option `SOLO_BUILD=OFF`. 
+The main usage of CMAKE is to build the MOM6-LETKF as an application of the model GEOS-ESM. Unless you are using GEOS-ESM, you should always build the ocean-letkf through `cmake` with the option `SOLO_BUILD=ON`. 
 
 **Note though `libsrc/CMakelists.txt ` lists several model names, only `mom6` has been supported yet**
 
@@ -50,13 +50,23 @@ cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODE
          -DCMAKE_INCLUDE_PATH="<your_netcdf_include>;<your_hdf5_include>"  \
          -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_lib>"
 ```
-For example, if I want to use `EMSA_baselibs`, then the command is like:
+
+On building OCEAN-LETKF with `EMSA_baselibs` on Discover, the command will be like:
+```
+mkdir cbuild && cd cbuild
+cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
+    -DCMAKE_INCLUDE_PATH="$BASEDIR/Linux/include/netcdf;$BASEDIR/Linux/include/hdf5" \
+    -DCMAKE_LIBRARY_PATH="$BASEDIR/Linux/lib"
+```
+
+On Mac, the command will be like:
 ```
 mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
     -DCMAKE_INCLUDE_PATH="$BASEDIR/Darwin/include/netcdf;$BASEDIR/Darwin/include/hdf5" \
     -DCMAKE_LIBRARY_PATH="$BASEDIR/Darwin/lib"
 ```
+
 
 ### Build MOM6-LETKF as a GEOS application (`SOLO_BUILD=OFF`)
 to be tested.
