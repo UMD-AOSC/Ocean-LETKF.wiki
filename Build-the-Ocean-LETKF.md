@@ -55,8 +55,8 @@ On building OCEAN-LETKF with `EMSA_baselibs` on Discover, the command will be li
 ```
 mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=ifort -DSOLO_BUILD=on -DMODEL=mom6 \
-    -DCMAKE_INCLUDE_PATH="$BASEDIR/Linux/include/netcdf;$BASEDIR/Linux/include/hdf5" \
-    -DCMAKE_LIBRARY_PATH="$BASEDIR/Linux/lib"
+-DCMAKE_INCLUDE_PATH="$BASEDIR/Linux/include/netcdf;$BASEDIR/Linux/include/hdf5" \
+-DCMAKE_LIBRARY_PATH="$BASEDIR/Linux/lib"
 ```
 
 On Mac with `gfortran`, the command will be like:
