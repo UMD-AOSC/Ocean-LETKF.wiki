@@ -39,7 +39,9 @@ The main usage of CMAKE is to build the MOM6-LETKF as an application of the mode
 Most users will probably build MOM6-LETKF with local NetCDF & MPI libs by turning on the option `SOLO_BUILD=ON` when running `cmake`
 ```
 mkdir cbuild && cd cbuild
-cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6
+cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 -DCMAKE_INSTALL_PREFIX=<your_install_location>
+make
+make install
 ```
 
 #### Add paths of your own built netcdf/hdf5 libraries
@@ -48,7 +50,10 @@ If you built the netcdf library under an unusual location or you have multiple n
 mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=<your_fortran_compiler> -DSOLO_BUILD=ON -DMODEL=mom6 \
          -DCMAKE_INCLUDE_PATH="<your_netcdf_include>;<your_hdf5_include>"  \
-         -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_lib>"
+         -DCMAKE_LIBRARY_PATH="<your_netcdf_lib>;<your_hdf5_lib>" \
+         -DCMAKE_INSTALL_PREFIX=<your_install_location>
+make
+make install
 ```
 
 On building OCEAN-LETKF with `EMSA_baselibs` on Discover, the command will be like:
@@ -56,7 +61,10 @@ On building OCEAN-LETKF with `EMSA_baselibs` on Discover, the command will be li
 mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=ifort -DSOLO_BUILD=on -DMODEL=mom6 \
 -DCMAKE_INCLUDE_PATH="$BASEDIR/Linux/include/netcdf;$BASEDIR/Linux/include/hdf5" \
--DCMAKE_LIBRARY_PATH="$BASEDIR/Linux/lib"
+-DCMAKE_LIBRARY_PATH="$BASEDIR/Linux/lib" \
+-DCMAKE_INSTALL_PREFIX=<your_install_location>
+make
+make install
 ```
 
 On Mac with `gfortran`, the command will be like:
@@ -64,8 +72,14 @@ On Mac with `gfortran`, the command will be like:
 mkdir cbuild && cd cbuild
 cmake .. -DCMAKE_Fortran_COMPILER=gfortran -DSOLO_BUILD=on -DMODEL=mom6 \
     -DCMAKE_INCLUDE_PATH="$BASEDIR/Darwin/include/netcdf;$BASEDIR/Darwin/include/hdf5" \
-    -DCMAKE_LIBRARY_PATH="$BASEDIR/Darwin/lib"
+    -DCMAKE_LIBRARY_PATH="$BASEDIR/Darwin/lib" \
+    -DCMAKE_INSTALL_PREFIX=<your_install_location>
+make
+make install
 ```
+
+#### Debug and Release version
+Add `-DCMAKE_BUILD_TYPE=Debug` or `-DCMAKE_BUILD_TYPE=Release`.
 
 
 ### Build MOM6-LETKF as a GEOS application (`SOLO_BUILD=OFF`)
