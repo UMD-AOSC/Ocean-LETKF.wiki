@@ -1,0 +1,30 @@
+## Interpolation from MOM6 to MOM5
+
+### Vertical interpolation
+
+#### Config for a short-integration
+1. Under `[your_dir]/MOM6-examples/ice_ocean_SIS2`, make a dir copy by running  `p -r OM4_05 OM4_05_rst`
+2. We will now emulate the process that you have the restart files `MOM.res.nc`, and you want to remap it to the MOM5-like vertical coordinate (M5VC for short). First clean the directory `rm OM4_05_rst/RESTART/*`
+3. We will first provide a MOM5-like vertical coordinate by running `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/mydz.nc OM4_05_rst/INPUT/`.  
+4. Then create the new `diag_table` that allows to output tripolar T/S/U/V on M5VC every time step by running `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/diag_table_1second_output OM4_05_rst/diag_table`. Note two things for this file:
+	1. For the desired output file `m5_hist`, we have `0` behind it,  **which means we request MOM6 to output every time step** (related to `DT` and `DT_THERM`)
+	2. We output vars from diag `ocean_model_z5`, `_z5` here means the coordinate we used to emulate M5VC.
+5. Set the total length of your model integration in the namelist, by running `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/input.nml_1second_output OM4_05_rst/input.nml` . For this file:
+	1. Under `MOM_input_nml`, `input_filename` now equals `r`, which indicates that we will integrate the model from a restart file `MOM.res.nc` 
+	2. Under nml `coupler_nml`, I set the total integration length as 10 seconds, (all `0` except for var `seconds`).
+	3. I changed `dt_cpld` & `dt_atmos` to 10. They are required to be dividable by total integration length (**Note** the substeps 1 & 2 here are not available when you run GEOSgcm, since the integration length is controlled by `CAP.rc`. You can set the integration length there as 1 minutes or a shorter integration period if possible. For GEOSgcm, you don't need to change `dt_cpld` & `dt_atmos`. Instead, override `DT` and `DT_THERM` in the `MOM_override`)
+6. Copy a sample restart by runnig `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/MOM.res.nc_saved OM4_05_rst/INPUT/MOM.res.nc` (**Note**: for a 0.25deg run, there are four restart files)
+7. Update `MOM_override` by running `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/MOM_override_1second_output OM4_05_rst/MOM_override`:
+	1. Time step `DT` and `DT_THERM` are reset as 1 seconds, so that all diag output will be diags every 1 second.
+	2. For the vertical diag, we add a new output vertical coodinate called `z5` (related to diag_file `_z`), and its vertical thickness is read from var `dz` in the nc file `mydz.nc` under `INPUT`
+
+#### Now run the integration
+Go into `OM4_05_rst`. Allocate a node `salloc --qos=debug -t 15:00 -N 1 --constraint=mil`. Once allocated, run `mpirun -np 120 ./MOM6`. The integration should finish in 1 minutes.
+
+#### Check output
+Under current directory, you will find a nc file called `19000101.m5_hist.nc`, which is the diag using M5VC:
+	- Var `z5_l` shows the depth of remapped T/S/U/V.
+	- There are 10 time slots, because `total_integration/DT=10`. You can change `DT` and  `DT_THERM` to 10 for only time slot at Forecast time=10seconds.
+
+#### Create Restart file from your background file. 
+The background `*_his_*` you pointed to me actually records vars `h/temp/salt/u/v/ave_ssh` at the model vertical level. So once you have a template of your restart file, you can read in those variables from `*_his_*` and output them into the restart file. Then use this revised restart file as input to MOM6.
