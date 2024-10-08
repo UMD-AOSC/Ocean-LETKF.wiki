@@ -1,6 +1,6 @@
 ## Interpolation from MOM6 to MOM5
 
-### Vertical interpolation
+### Method 1: Vertical interpolation using a 1-second integration (approximate method)
 
 #### Config for a short-integration
 1. Under `[your_dir]/MOM6-examples/ice_ocean_SIS2`, make a dir copy by running  `p -r OM4_05 OM4_05_rst`
