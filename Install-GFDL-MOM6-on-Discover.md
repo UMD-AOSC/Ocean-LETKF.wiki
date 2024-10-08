@@ -51,3 +51,12 @@
 3. Create the RESTART directory `mkdir RESTART`
 4. Allocate a Milan computing node for 15-minutes: `salloc --qos=debug -N 1 --constraint=mil --time 15:00`
 5. Integrate MOM6 by `mpirun -np 48 ./MOM6`. After a few minutes, the program should stop. Besides, you can see `GOLD_IC.nc` generated in the current directory, and `MOM.res.nc` under the dir `RESTART`.
+
+
+### Run a 0.5deg test case using the coupled MOM6-SIS2
+1. Create link for 0.5deg ocean-ice run: `cd [your_dir]/MOM6-examples && ln -sf /discover/nobackup/cda/swap/MOM6_aux .datasets`
+2. `cd ice_ocean_SIS2/OM4_05`, Now `ls -al INPUT/*`, which should show that all data are corrected linked.
+3. Under `OM4_05`, get MOM6 exe by running `ln -sf ../../build/ice_ocean_SIS2/MOM6 .`
+4. Allocate a Milan computing node for 20-minutes: `salloc --qos=debug --ntasks=126 --time 20:00 --constraint=mil`
+5. `mkdir RESTART`
+6. Integrate MOM6 by `mpirun -np 126 ./MOM6`. Within 5 minutes, the integration will finish.
