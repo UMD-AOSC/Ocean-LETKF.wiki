@@ -119,3 +119,4 @@ cp /discover/nobackup/cda/swap/forDoruk/M5toM6/[your_generated_ts_file] INPUT/ts
 	4. `ocean_geometry.nc` for MOM6 geometry
 4. Check the original MOM5 T/S analysis and T/S interpolated to MOM6 grids for 5-deg at https://gist.github.com/cd10kfsu/61fc21c60696172f1772557fb098b92a. Note the interpolated MOM6 T/S are very coarse. 
 5. Check another case using a 0.5deg run for GFDL MOM6-SIS2 at https://gist.github.com/cd10kfsu/1cb1033ad41e67170f1311176d386663.
+6. Sample 5-deg GEOSgcm output at /discover/nobackup/cda/swap/forDoruk/M5toM6/GEOSgcm_MOM6_config/025deg_0701_SLES15_ChengDa/sample_output_5deg_geosgcm_10_23
