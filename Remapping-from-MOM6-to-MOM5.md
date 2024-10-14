@@ -3,7 +3,7 @@
 ### Method 1: Vertical interpolation using a 1-second integration (approximate method)
 
 #### Config for a short-integration
-1. Under `[your_dir]/MOM6-examples/ice_ocean_SIS2`, make a dir copy by running  `p -r OM4_05 OM4_05_rst`
+1. Under `[your_dir]/MOM6-examples/ice_ocean_SIS2`, make a dir copy by running  `cp -r OM4_05 OM4_05_rst`
 2. We will now emulate the process that you have the restart files `MOM.res.nc`, and you want to remap it to the MOM5-like vertical coordinate (M5VC for short). First clean the directory `rm OM4_05_rst/RESTART/*`
 3. We will first provide a MOM5-like vertical coordinate by running `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/mydz.nc OM4_05_rst/INPUT/`.  
 4. Then create the new `diag_table` that allows to output tripolar T/S/U/V on M5VC every time step by running `cp /discover/nobackup/cda/swap/forDavid/OM4_05_1second_output/diag_table_1second_output OM4_05_rst/diag_table`. Note two things for this file:
