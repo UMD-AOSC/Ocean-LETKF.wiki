@@ -99,3 +99,23 @@ cp /discover/nobackup/cda/swap/forDoruk/M5toM6/[your_generated_ts_file] INPUT/ts
 8. Check the original MOM5 T/S analysis and T/S interpolated to MOM6 grids at https://gist.github.com/cd10kfsu/1cb1033ad41e67170f1311176d386663
 
 ## Initialize GEOSgcm MOM6
+1. We start to config MOM6 to use the `ts_mom5.nc` as initial conditions. The configuration files are under `/discover/nobackup/cda/swap/forDoruk/M5toM6/GEOSgcm_MOM6_config/025deg_0701_SLES15_ChengDa`, including 4 files. We document the key vars in those 4 files here:
+	1. In `input.nml`:
+		1. under nml `MOM_input_nml`: let `input_filename`=`n`, which tells the model to initialize the MOM6 from user input file instead of restart files.
+	2. In `diag_table`, file called `m5_his%4yr%2mo%2dy%2hr`, with its output using vertical coordinate `_z5`, which corresponding to the `z5 Z5 ZSTAR` in `MOM_override`.
+	3. In `MOM_input`, we didn't modify anything in this file, but you will need this file to know which parameters needs to be overrided in `MOM_override` 
+	4. In `MOM_override`, you need to focus on sections between `CDA_START` and `CDA_END`
+		   1. section under `! Use ts_mom5.nc to initialize MOM6 T/S/h`, which tells MOM6 to initialize T/S from user input file
+		   2. section under `! use a vertical coordinate similar to MOM5 for diag output`. We have requested a diagnostic files using the Z* coordinate with its thickness defined in the FILE `mydz.nc`
+2. **Modify your GEOSgcm running script (use `gcm_run.j` as an example), so that it copies 1) MOM5-like vertical coordinate and 2) to the dir `scratch/INPUT`** . 
+```
+cp /discover/nobackup/cda/swap/forDoruk/M5toM6/mydz.nc INPUT/
+cp /discover/nobackup/cda/swap/forDoruk/M5toM6/[your_generated_ts_file] INPUT/ts_mom5.nc
+```
+3. Run your GEOSgcm, and you will get the following outputs under `scratch` if using `gcm_run.j`: 
+	1. `his_*.nc`: for your original diag
+	2. `m5_his_*.nc` for diag at MOM5-like vertical coordinate
+	3. `MOM_IC_m5ts.nc` for MOM6 IC converted from `ts_mom5.nc` (For 1/4 deg run, you might get 4 files)
+	4. `ocean_geometry.nc` for MOM6 geometry
+4. Check the original MOM5 T/S analysis and T/S interpolated to MOM6 grids for 5-deg at https://gist.github.com/cd10kfsu/61fc21c60696172f1772557fb098b92a. Note the interpolated MOM6 T/S are very coarse. 
+5. Check another case using a 0.5deg run for GFDL MOM6-SIS2 at https://gist.github.com/cd10kfsu/1cb1033ad41e67170f1311176d386663.
