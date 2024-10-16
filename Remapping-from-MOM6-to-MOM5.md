@@ -28,3 +28,68 @@ Under current directory, you will find a nc file called `19000101.m5_hist.nc`, w
 
 #### Create Restart file from your background file. 
 The background `*_his_*` you pointed to me actually records vars `h/temp/salt/u/v/ave_ssh` at the model vertical level. So once you have a template of your restart file, you can read in those variables from `*_his_*` and output them into the restart file. Then use this revised restart file as input to MOM6.
+
+### Method 2
+#### building the utils
+1. Go to `[you_mom6_dir]/MOM6-examples/src/MOM6/src` , link the source file:
+```
+ln -sf /discover/nobackup/cda/swap/forDavid/vertical_remap/src/cda_utils .
+```
+2. Go to `[you_mom6_dir]/MOM-examples`, then build the utility by running
+```
+source build/set_env.mom6.bsh && bash /discover/nobackup/cda/swap/forDavid/vertical_remap/compile/cda_utils/vertical_remap/compile/build_mk_cda.sh.mom6 && bash /discover/nobackup/cda/swap/forDavid/vertical_remap/compile/cda_utils/vertical_remap/compile/build_cda.sh.mom6
+```
+You will find an executable called `vertical_remap` at `[you_mom6_dir]/MOM-examples/build/cda_utils_vertical_remap/vertical_remap`
+
+
+#### Generate remapped files
+1. Create a working dir & go into this dir `mkdir test && cd test`
+2. Link static files `ocean_static.nc` & `mydz_m5.nc`
+```
+ln -sf /discover/nobackup/projects/gmao/soca/sakella/data/grid_info/high_res/ocean_static.nc .
+ln -sf /discover/nobackup/cda/swap/forDavid/vertical_remap/mydz_m5.nc .
+```
+3. Link exec from your MOM6 dir
+```
+>ln -sf [your_mom6_dir]/MOM6-examples/build/cda_utils_vertical_remap/vertical_remap .
+```
+All these linked files does not change every time.
+4. **Generate a remapping file**, the syntax is
+```
+./vertical_remap [MOM6_Background] ocean_static.nc mydz_m5.nc NONE
+```
+For example,
+```
+./vertical_remap /discover/nobackup/projects/gmao/soca/sakella/data/m2_rply_gold_per/MOM_Output/his_2021_08_01_00.nc ocean_static.nc mydz_m5.nc NONE
+```
+
+This should generate a file called `remapped.nc`, which includes vars
+```
+netcdf remapped {
+dimensions:
+	lon = 1440 ;
+	lat = 1080 ;
+	lev = 50 ;
+variables:
+	double temp(lev, lat, lon) ;
+		temp:missing_value = 1.00000002004088e+20 ;
+		temp:_FillValue = 1.00000002004088e+20 ;
+	double salt(lev, lat, lon) ;
+		salt:missing_value = 1.00000002004088e+20 ;
+		salt:_FillValue = 1.00000002004088e+20 ;
+	double zl(lev) ;
+}
+```
+Check the range of temp and salt:
+```
+>>> from netCDF4 import Dataset
+>>> f = Dataset("remapped.nc")
+>>> t = f.variables["temp"][:]
+>>> t.min(),
+(-2.0273632643249635,)
+>>> t.max()
+34.99252986422332
+>>> s = f.variables["salt"][:]
+>>> s.min(), s.max()
+(0.0, 40.76981742860785)
+```
