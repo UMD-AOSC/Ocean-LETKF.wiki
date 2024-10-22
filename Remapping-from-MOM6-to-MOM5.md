@@ -93,3 +93,35 @@ Check the range of temp and salt:
 >>> s.min(), s.max()
 (0.0, 40.76981742860785)
 ```
+
+
+## Horizontal interpolation && flooding
+1. `cp -r /discover/nobackup/cda/swap/forDavid/hinterp_flood [your_dir]`
+2. Under `hinterp_flood`, we have
+	1. `scripts`: working scripts to do conversion
+	2. `grids`: grid files including latlon, landsea mask from MOM5/6
+	3. `sample_input`:
+		1. `remapped.nc`: vertically remapped T/S file on MOM6 tripolar grids
+		2. `his_2021_08_01_00.nc`: we need the SSH var `ave_ssh` in this file
+		3. `ocean_barotropic.res.nc`: template file for storing updated MOM5 T/S. **Note**: this file will not be over-written. A copy of template file will be generated, and updated values will be written into this copy.
+		4. `ocean_barotropic.res.nc`: template file for storing updated SSH var `eta_t`. The same rule as 3.
+	4. `samput_output`:
+		1. `ssh_UPDATED.ocean_barotropic.res.nc`: output file storing updated SSH var `eta_t`
+		2. `ts_UPDATED.ocean_temp_salt.res.nc`: output file storing updated T/S var `temp/salt`
+	5. `check_written_value.ipynb`: used to compare if the horizontally interpolated/flooded value is similar to that on tripolar grids.
+3. Generate interpolation weights with `scripts/create_regridder_m6tri_to_m5ll.py`:
+	1. modify grid file locations at Lines 5/10/22. 
+	2. Run `python3 create_regridder_m6tri_to_m5ll.py` and file `weights_mom6tri_to_mom5ll.nc` will be generated. I put a generated file under `hinterp_flood/grids/weights_mom6tri_to_mom5ll.nc`. 
+4. Do the horizontal interpolation and flooding with `scripts/hinterp_flood_tsssh.py`:
+	1. Under function `parse_args`, revise vars in Lines 136-150:
+		1. `fn_grdin/fn_grdout/fn_regridder`: those are the grid files and interpolation weight file you used & generated in previous step
+		2. `fnin_ts` is the remapped T/S file on MOM6 tripolar grids, `fnin_ssh` is the file containing SSH on MOM6 tripolar grids.
+		3. `fntpl_ts` & `fntpl_ssh`: template files to store remapped T/S/SSH on MOM5 horizontal grids.
+		4. `fnout_ts` & `fnout_ssh`: output files to store remapped T/S/SSH on MOM5 horizontal grids.
+		5. You will probably only need to change `fnin_ssh` and `fnin_ts`.
+	2. Run `python3 hinterp_flood_tsssh.py`, and it takes a while to generate `fnout_ts` and `fnout_ssh`. Ignore warnings. Sample outputs are shown under `sample_out`:
+		1. `ssh_UPDATED.ocean_barotropic.res.nc `
+		2. `ts_UPDATED.ocean_temp_salt.res.nc`
+5. `ssh_UPDATED.ocean_barotropic.res.nc`  and `ts_UPDATED.ocean_temp_salt.res.nc` are the files to use for ODAS (Eric needs to change their names).
+6. You can use `check_written_value.ipynb` to see if the horizontal-interpolation is reasonable (One example at https://gist.github.com/cd10kfsu/c967c103d445570d09e93e55fbc9ebc8). No need to worry about the pattern within the center of land. What we want is to propagate the ocean grids to cover all coastal regions in case there is some land-ocean mask difference between MOM5/6.
+
