@@ -1,3 +1,8 @@
+
+## the whole flow
+1. Vertical remapping from MOM6 native vertical coordinates to MOM5 native vertical coordinates on tripolar grids.
+2. Horizontally interpolation & flooding from MOM6 tripolar grids to MOM5 latlon grids.
+
 ## Vertical Interpolation from MOM6 to MOM5
 
 ### Method 1: Vertical interpolation using a 1-second integration (approximate method)
