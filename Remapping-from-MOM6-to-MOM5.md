@@ -1,4 +1,4 @@
-## Interpolation from MOM6 to MOM5
+## Vertical Interpolation from MOM6 to MOM5
 
 ### Method 1: Vertical interpolation using a 1-second integration (approximate method)
 
